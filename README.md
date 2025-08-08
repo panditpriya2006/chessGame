@@ -6,11 +6,10 @@
 # \<Chess Game\>
  
  > Authors: \<[Navya Seth](https://github.com/navya2005)\>
-            \<[Melanie Rom](https://github.com/mrom002)\>
+> <[Melanie Rom](https://github.com/mrom002)\>
 > \<[Priya Pandit](https://github.com/panditpriya2006)\>
 > \<[Herbert Reyes Martinez](https://github.com/herb1m)\>
 
- > You will be forming a group of **FOUR** students and working on an interesting project. The project has 4 phases, each one with specific requirements. A list of proposed project ideas that have been successful in previous quarters is listed in the project specifications document on Canvas. You can select an idea from the list and start thinking about the features you will implement. If you want to propose your own original idea, you will have to contact your instructor to discuss the project and obtain written permission before you submit your project proposal (Phase 1). The project work should be divided almost equally among team members. You can of course help each other, but it needs to be clear who will be responsible for which features. Additionally, you are expected to follow Scrum patterns, specifically the use of a Scrum (Project) board, Sprints, and Scrum meetings.
 
  > ## Expectations
  > * The backend of your project should be implemented in C++. If you wish to choose anoher programming language (e.g. Java, Python), please discuss with your lab TA to obtain permission.
@@ -20,16 +19,14 @@
 > * All project phases are to be submitted to this GitHub repository. You should modify this README file to reflect the different phases of the project. In addition, you should regularly hold sprint meetings with your group. You will need to hold two to three scrum/check-in meetings with your lab TA/reader at different times in addition to the final demo.
 
 ## Project Description
-We chose to develop a fully functional chess game with added features like allowing players to undo moves. Chess is a strategy game that has maintained its popularity for a long time. Building it as a software project requires user-interface development and object oriented programming. This project is interesting and important to us because it allows us to implement well-defined game rules, and practice handling complex game state. Chess also has a clear progression of features, making it a good program to learn the software engineering processes from.
+We chose to develop a fully functional chess game. Chess is a strategy game that has maintained its popularity for a long time. Building it as a software project requires user-interface development and object oriented programming. This project is interesting and important to us because it allows us to implement well-defined game rules, and practice handling a complex game state. Chess also has a clear progression, making it a good program to learn the software engineering processes from.
 
 The primary language we plan to use is C++ as the IDE we will use is VSCode. 
 The libraries we will use are STL for data structures and algorithms and SFML for the graphical interface. 
 Lastly, we will use GoogleTest for automated testing.
  > Your project description should summarize the project you are proposing. Be sure to include:
- > * Why is it important or interesting to you?
- > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
  > * What will be the input/output of your project?
- > * What are the features that the project provides?
+ > * What are the features that the project provides?  -> like allowing players to undo moves
  > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
  > 
  > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
