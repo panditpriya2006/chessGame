@@ -23,6 +23,8 @@ The libraries we will use are STL for data structures and algorithms and SFML fo
 Lastly, we will use GoogleTest for automated testing.
 
 Our project will implement a traditional two-player chess game with several additional features to enhance gameplay. These include saving and loading incomplete games, allowing players to undo their moves, and potentially offering the option to play against a computer opponent. With these features, players can pause and resume matches at a later time, revisit earlier positions by reversing their last move, and enjoy single-player matches against a computer player.
+
+The project’s input consists of player actions such as selecting and moving chess pieces, and undoing moves. The outputs are visual updates to the chessboard and pieces, reflecting moves, captures, and changes in game state like check or checkmate. The program also provides feedback for invalid moves and maintains the ability to undo previous actions by reverting to earlier game states. The use of C++ with the STL ensures efficient handling of data structures and game logic, while GoogleTest supports automated testing to maintain software quality throughout development. 
  > Your project description should summarize the project you are proposing. Be sure to include:
  > * What will be the input/output of your project?
  > * What are the features that the project provides?  -> like allowing players to undo moves
