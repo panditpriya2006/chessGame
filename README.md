@@ -1,12 +1,9 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/DM7iZNjj)
 [![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=20049322)
- > As you complete each section you **must** remove the prompt text. Every *turnin* of this project includes points for formatting of this README so keep it clean and keep it up to date. 
- > Prompt text is any lines beginning with "\>"
- > Replace anything between \<...\> with your project specifics and remove angle brackets. For example, you need to name your project and replace the header right below this line with that title (no angle brackets). 
-# \<Chess Game\>
+# Chess Game
  
  > Authors: \<[Navya Seth](https://github.com/navya2005)\>
-> <[Melanie Rom](https://github.com/mrom002)\>
+>  <[Melanie Rom](https://github.com/mrom002)\>
 > \<[Priya Pandit](https://github.com/panditpriya2006)\>
 > \<[Herbert Reyes Martinez](https://github.com/herb1m)\>
 
