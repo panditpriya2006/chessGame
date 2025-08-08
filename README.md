@@ -21,6 +21,8 @@ We chose to develop a fully functional chess game. Chess is a strategy game that
 The primary language we plan to use is C++ as the IDE we will use is VSCode. 
 The libraries we will use are STL for data structures and algorithms and SFML for the graphical interface. 
 Lastly, we will use GoogleTest for automated testing.
+
+Our project will implement a traditional two-player chess game with extra added features, such as saving and loading incomplete games, allowing players to undo their moves, and also potentially playing against a computer player. These features will allow players to resume their games later, revisit earlier positions, and play against a computer.
  > Your project description should summarize the project you are proposing. Be sure to include:
  > * What will be the input/output of your project?
  > * What are the features that the project provides?  -> like allowing players to undo moves
