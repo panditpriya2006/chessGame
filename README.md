@@ -25,6 +25,9 @@ Lastly, we will use GoogleTest for automated testing.
 Our project will implement a traditional two-player chess game with several additional features to enhance gameplay. These include saving and loading incomplete games, allowing players to undo their moves, and potentially offering the option to play against a computer opponent. With these features, players can pause and resume matches at a later time, revisit earlier positions by reversing their last move, and enjoy single-player matches against a computer player.
 
 The project’s input consists of player actions such as selecting and moving chess pieces, and undoing moves. The outputs are visual updates to the chessboard and pieces, reflecting moves, captures, and changes in game state like check or checkmate. The program also provides feedback for invalid moves and maintains the ability to undo previous actions by reverting to earlier game states. The use of C++ with the STL ensures efficient handling of data structures and game logic, while GoogleTest supports automated testing to maintain software quality throughout development. 
+
+The features that the project provides is allowing players to move chess pieces, pause the game and undo moves. The player can move their piece to different spots on the board. Before confirming if they decide they want to do a different move they're able to undo the move to have their piece move back to its original place. This can be done as many times as the player wants as long as it's still their turn and they haven't confirmed their move. 
+
  > Your project description should summarize the project you are proposing. Be sure to include:
  > * What will be the input/output of your project?
  > * What are the features that the project provides?  -> like allowing players to undo moves
