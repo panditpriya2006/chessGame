@@ -8,34 +8,20 @@
 > \<[Herbert Reyes Martinez](https://github.com/herb1m)\>
 
 
- > ## Expectations
- > * The backend of your project should be implemented in C++. If you wish to choose anoher programming language (e.g. Java, Python), please discuss with your lab TA to obtain permission.
- > * You can incorporate additional technologies/tools but they must be approved (in writing) by the instructor or the TA.
- > * Each member of the group **must** be committing code regularly and make sure their code is correctly attributed to them. We will be checking attributions to determine if there was equal contribution to the project.
- > * **Each member of the group must actively participate in the Github Project board, writing unit tests, and reviewing commited code.**
-> * All project phases are to be submitted to this GitHub repository. You should modify this README file to reflect the different phases of the project. In addition, you should regularly hold sprint meetings with your group. You will need to hold two to three scrum/check-in meetings with your lab TA/reader at different times in addition to the final demo.
 
 ## Project Description
-We chose to develop a fully functional chess game. Chess is a strategy game that has maintained its popularity for a long time. Building it as a software project requires user-interface development and object oriented programming. This project is interesting and important to us because it allows us to implement well-defined game rules, and practice handling a complex game state. Chess also has a clear progression, making it a good program to learn the software engineering processes from.
+We chose to develop a fully functional chess game. Chess is a strategy game that has maintained its popularity for a long time, which is one of the reasons we chose this game as our project. Building it as a software project requires user-interface development and object oriented programming. This project is interesting and important to us because it allows us to implement well-defined game rules, and practice handling a complex game state. Chess also has a clear progression, making it a good program to learn the software engineering processes from.
 
 The primary language we plan to use is C++ as the IDE we will use is VSCode. 
 The libraries we will use are STL for data structures and algorithms and SFML for the graphical interface. 
 Lastly, we will use GoogleTest for automated testing.
 
-Our project will implement a traditional two-player chess game with several additional features to enhance gameplay. These include saving and loading incomplete games, allowing players to undo their moves, and potentially offering the option to play against a computer opponent. With these features, players can pause and resume matches at a later time, revisit earlier positions by reversing their last move, and enjoy single-player matches against a computer player.
+Our project will implement a traditional two-player chess game and, if time allows, we hope to implement several additional features to enhance gameplay. These include saving and loading incomplete games, allowing players to undo their moves, and potentially offering the option to play against a computer opponent. With these features, players can pause and resume matches at a later time, revisit earlier positions by reversing their last move, and enjoy single-player matches against a computer player.
 
 The project’s input consists of player actions such as selecting and moving chess pieces, and undoing moves. The outputs are visual updates to the chessboard and pieces, reflecting moves, captures, and changes in game state like check or checkmate. The program also provides feedback for invalid moves and maintains the ability to undo previous actions by reverting to earlier game states. The use of C++ with the STL ensures efficient handling of data structures and game logic, while GoogleTest supports automated testing to maintain software quality throughout development. 
 
 The features that the project provides is allowing players to move chess pieces, pause the game and undo moves. The player can move their piece to different spots on the board. Before confirming if they decide they want to do a different move they're able to undo the move to have their piece move back to its original place. This can be done as many times as the player wants as long as it's still their turn and they haven't confirmed their move. 
 
- > Your project description should summarize the project you are proposing. Be sure to include:
- > * What will be the input/output of your project?
- > * What are the features that the project provides?  -> like allowing players to undo moves
- > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
- > 
- > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
-> 
-> Finally, one member from your team needs to submit the Project Group Signups form (link available on Canvas) to provide a link to your team's project repository before the deadline for this porposal phase.
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
