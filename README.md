@@ -39,7 +39,7 @@ The features that the project provides is allowing players to move chess pieces,
 
 ### Navigation Diagram
 <img width="730" height="513" alt="Screenshot 2025-08-14 at 10 45 18 AM" src="https://github.com/user-attachments/assets/f887fbaf-db28-4785-9b2f-39f0761f1929" />
-
+Description: In the main menu you have the option to either load a previous game or start a new game, based on what the user clicks it'll take the user to a gameboard (either new or old). Once in the gameboard there will be a "settings" button which, when clicked, takes the user to a setting menu from which they can exit the game from or change the settings. The user can also exit the game by just clicking the "exit" button on the gameboard which will take them back to the main menu.
 
 ### Screen Layouts
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
