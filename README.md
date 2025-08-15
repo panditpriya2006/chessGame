@@ -42,8 +42,11 @@ The features that the project provides is allowing players to move chess pieces,
 Description: In the main menu you have the option to either load a previous game or start a new game, based on what the user clicks it'll take the user to a gameboard (either new or old). Once in the gameboard there will be a "settings" button which, when clicked, takes the user to a setting menu from which they can exit the game from or change the settings. The user can also exit the game by just clicking the "exit" button on the gameboard which will take them back to the main menu.
 
 ### Screen Layouts
-Chess Board: 
+Chess Board (will have a "settings" button): 
 <img width="283" height="275" alt="Screenshot 2025-08-15 at 2 05 48 PM" src="https://github.com/user-attachments/assets/2db51610-2fd8-457b-993e-de3915b4fb5a" />
+Main Menu: <img width="813" height="528" alt="Screenshot 2025-08-15 at 2 10 00 PM" src="https://github.com/user-attachments/assets/6358f52c-1adf-4bad-a32f-51755769f24b" />
+Settings:<img width="804" height="518" alt="Screenshot 2025-08-15 at 2 11 57 PM" src="https://github.com/user-attachments/assets/4ce59fc2-1d2b-470c-9f35-4f78b20e5729" />
+
 
 ## Class Diagram
  > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
