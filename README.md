@@ -44,7 +44,10 @@ Description: In the main menu you have the option to either load a previous game
 ### Screen Layouts
 Chess Board (will have a "settings" button): 
 <img width="283" height="275" alt="Screenshot 2025-08-15 at 2 05 48 PM" src="https://github.com/user-attachments/assets/2db51610-2fd8-457b-993e-de3915b4fb5a" />
+
 Main Menu: <img width="813" height="528" alt="Screenshot 2025-08-15 at 2 10 00 PM" src="https://github.com/user-attachments/assets/6358f52c-1adf-4bad-a32f-51755769f24b" />
+
+
 Settings:<img width="804" height="518" alt="Screenshot 2025-08-15 at 2 11 57 PM" src="https://github.com/user-attachments/assets/4ce59fc2-1d2b-470c-9f35-4f78b20e5729" />
 
 
