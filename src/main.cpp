@@ -5,9 +5,9 @@ int main() {
     sf::RenderWindow window(sf::VideoMode({504, 504}), "Chess");
     Board board;
     
-    // Load board texture - changed to board.png
+   
     sf::Texture boardTexture;
-    if (!boardTexture.loadFromFile("images/board0.png")) {  // Changed to board.png
+    if (!boardTexture.loadFromFile("images/board0.png")) {  
         return EXIT_FAILURE;
     }
     sf::Sprite boardSprite(boardTexture);
