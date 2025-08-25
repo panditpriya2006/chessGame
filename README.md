@@ -59,6 +59,39 @@ Settings:<img width="804" height="518" alt="Screenshot 2025-08-15 at 2 11 57 P
  
 
  Description: There are currently 6 main classes that we plan to implement for our Chess game. This includes Game, Board, Square, Piece, Player, and Move. As well as other          classes, such as Pawn, Rook, etc., that will inherit from the Piece class. The Game class will be responsible for managing the game loop, players, board, and turn order. The       Board class creates the chessboard with a 2D array of 64 Squares to represent the board. The Square class represents a single square of the chessboard that may contain a Piece.    The Piece class is an abstract class that will act as a base class for every chess piece. The Player class will hold details about each player, including all the pieces they've    captured so far. And finally, the Move class will allow a piece to move from one position to another and also capture another piece. This is subject to changes and edits as we     move on with the project.
+
+ Applied SOLID Principles:
+1. Single Responsibility Principle (SRP)
+How applied: Each class has a clear, single responsibility:
+
+Game handles game flow and rules
+
+Board manages the chess board state
+
+Square represents individual board positions
+
+Piece and its subclasses handle piece-specific behavior
+
+Move encapsulates move data
+
+Player manages player information and captured pieces
+
+Benefit: This separation makes the code more maintainable, testable, and understandable. Changes to game rules won't affect piece movement logic, and vice versa.
+
+2. Open/Closed Principle (OCP)
+How applied: The Piece class uses a pure virtual function validMoves() that forces subclasses (Pawn, Knight, etc.) to implement their own movement logic without modifying the base class.
+
+Benefit: You can add new piece types (like a custom chess variant piece) by extending the Piece class without changing existing code, making the system extensible.
+
+3. Liskov Substitution Principle (LSP)
+How applied: All piece subclasses inherit from Piece and implement the same interface (validMoves(), move(), etc.), ensuring they can be used interchangeably.
+
+Benefit: The Board and Game classes can work with any Piece subclass without knowing the specific type, enabling polymorphic behavior.
+
+Recommended Improvements:
+4. Interface Segregation Principle (ISP)
+Current issue: The Piece class might have too many methods. So we are planning to make seperate interfaces. Which prevents classes from being forced to implement methods they don't need.
+
  
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
