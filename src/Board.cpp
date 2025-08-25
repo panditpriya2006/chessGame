@@ -1,52 +1,130 @@
-#include "Board.hpp"
+#include "../include/Board.hpp"
 #include <iostream>
 
 Board::Board() {
-    initializePieces();
-    loadTextures();
+    if (piecesTexture.loadFromFile("images/figures.png")) {
+        initializePieces();
+    } else {
+        std::cerr << "Error loading pieces texture!" << std::endl;
+    }
 }
 
 void Board::initializePieces() {
-    grid = {{
-        {-1,-2,-3,-4,-5,-3,-2,-1},  // Black pieces
-        {-6,-6,-6,-6,-6,-6,-6,-6},  // Black pawns
-        {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0},
-        {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0},
-        {6,6,6,6,6,6,6,6},  // White pawns
-        {1,2,3,4,5,3,2,1}   // White pieces
-    }};
-}
-
-void Board::loadTextures() {
-    if (!piecesTexture.loadFromFile("images/figures.png")) {  // Changed to figures.png
-        std::cerr << "Error loading pieces texture!" << std::endl;
+    
+    pieces.resize(SIZE);
+    for (auto& row : pieces) {
+        row.resize(SIZE);
     }
-
-    for (int i = 0; i < SIZE; i++) {
-        for (int j = 0; j < SIZE; j++) {
-            if (grid[i][j] == 0) continue;
-            
-            sf::Sprite piece(piecesTexture);
-            int type = abs(grid[i][j]) - 1;
-            int color = grid[i][j] > 0 ? 1 : 0;
-            piece.setTextureRect(sf::IntRect(
-                sf::Vector2i(type * SQUARE_SIZE, color * SQUARE_SIZE),
-                sf::Vector2i(SQUARE_SIZE, SQUARE_SIZE)
-            ));
-            piece.setPosition(toCoord(j, i));
-            pieceSprites.push_back(piece);
+        
+    // Initialize pawns
+    for (int x = 0; x < SIZE; x++) {
+        pieces[1][x] = std::make_unique<Piece>(PieceType::PAWN, PieceColor::BLACK, piecesTexture);
+        pieces[6][x] = std::make_unique<Piece>(PieceType::PAWN, PieceColor::WHITE, piecesTexture);
+    }
+        
+    // Initialize back rows 
+    PieceType backRow[] = {
+        PieceType::ROOK, PieceType::KNIGHT, PieceType::BISHOP, PieceType::QUEEN, 
+        PieceType::KING, PieceType::BISHOP, PieceType::KNIGHT, PieceType::ROOK
+    };
+        
+    for (int x = 0; x < SIZE; x++) {
+        pieces[0][x] = std::make_unique<Piece>(backRow[x], PieceColor::BLACK, piecesTexture);
+        pieces[7][x] = std::make_unique<Piece>(backRow[x], PieceColor::WHITE, piecesTexture);
+    }
+        
+    // Set sprite positions and texture rects
+    for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < SIZE; x++) {
+            if (pieces[y][x]) {
+                // Set position
+                pieces[y][x]->setPosition(sf::Vector2f(x * 56, y * 56));
+                              
+                // Set texture rect based on piece type and color
+                Piece* piece = pieces[y][x].get();
+                int typeIndex = getPieceTextureIndex(piece->getType()); // Use helper function
+                int colorIndex = (piece->getColor() == PieceColor::WHITE) ? 1 : 0;
+                              
+                // Set texture rectangle
+                piece->getSprite().setTextureRect(sf::IntRect(
+                    sf::Vector2i(typeIndex * 56, colorIndex * 56),
+                    sf::Vector2i(56, 56)
+                ));
+            }
         }
     }
 }
 
 
-
+int Board::getPieceTextureIndex(PieceType type) const {
+    
+    switch (type) {
+        case PieceType::KING:   return 0;
+        case PieceType::QUEEN:  return 1;
+        case PieceType::BISHOP: return 2;
+        case PieceType::KNIGHT: return 3;
+        case PieceType::ROOK:   return 4;
+        case PieceType::PAWN:   return 5;
+        default: return 0;
+    }
+}
 void Board::draw(sf::RenderWindow& window) {
-    for (auto& piece : pieceSprites) {
-        window.draw(piece);
+    for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < SIZE; x++) {
+            if (pieces[y][x]) {
+                window.draw(pieces[y][x]->getSprite());
+            }
+        }
     }
 }
 
-sf::Vector2f Board::toCoord(int x, int y) const {
-    return sf::Vector2f(x * SQUARE_SIZE, y * SQUARE_SIZE);
+Piece* Board::getPieceAt(sf::Vector2i position) const {
+    if (position.x < 0 || position.x >= SIZE || position.y < 0 || position.y >= SIZE) {
+        return nullptr;
+    }
+    return pieces[position.y][position.x].get();
+}
+
+std::vector<sf::Vector2i> Board::getValidMoves(sf::Vector2i position) const {
+    Piece* piece = getPieceAt(position);
+    if (!piece || piece->getType() == PieceType::NONE) {
+        return {};
+    }
+    
+   
+    std::vector<std::vector<Piece*>> boardPtrs(SIZE, std::vector<Piece*>(SIZE));
+    for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < SIZE; x++) {
+            boardPtrs[y][x] = pieces[y][x].get();
+        }
+    }
+    
+    return piece->getValidMoves(boardPtrs, position);
+}
+
+bool Board::movePiece(sf::Vector2i from, sf::Vector2i to) {
+    Piece* piece = getPieceAt(from);
+    if (!piece) return false;
+    
+    // Check if move is valid
+    auto validMoves = getValidMoves(from);
+    bool isValid = false;
+    for (const auto& move : validMoves) {
+        if (move.x == to.x && move.y == to.y) {
+            isValid = true;
+            break;
+        }
+    }
+    
+    if (!isValid) return false;
+    
+    // Move the piece
+    pieces[to.y][to.x] = std::move(pieces[from.y][from.x]);
+    pieces[to.y][to.x]->setHasMoved(true);
+    pieces[to.y][to.x]->setPosition(sf::Vector2f(to.x * 56, to.y * 56));
+    
+    // Set original position to empty
+    pieces[from.y][from.x] = nullptr;
+    
+    return true;
 }

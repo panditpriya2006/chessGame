@@ -1,22 +1,22 @@
-#include "Board.hpp"
+#include "../include/Board.hpp"
 #include <SFML/Graphics.hpp>
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({504, 504}), "Chess");
     Board board;
     
-   
+    // Load board texture
     sf::Texture boardTexture;
-    if (!boardTexture.loadFromFile("images/board0.png")) {  
+    if (!boardTexture.loadFromFile("images/board0.png")) {
         return EXIT_FAILURE;
     }
     sf::Sprite boardSprite(boardTexture);
 
-
     // Game state
     bool isDragging = false;
-    sf::Sprite* draggedPiece = nullptr;
-    sf::Vector2f oldPos;
+    Piece* draggedPiece = nullptr;
+    sf::Vector2i originalPosition;
+    std::vector<sf::Vector2i> validMoves;
 
     while (window.isOpen()) {
         while (auto event = window.pollEvent()) {
@@ -32,13 +32,18 @@ int main() {
                         sf::Vector2i(mousePress->position)
                     );
                     
-                    for (auto& piece : board.getPieceSprites()) {
-                        if (piece.getGlobalBounds().contains(mousePos)) {
-                            isDragging = true;
-                            draggedPiece = &piece;
-                            oldPos = piece.getPosition();
-                            break;
-                        }
+                    // Convert mouse position to board coordinates
+                    sf::Vector2i boardPos(
+                        static_cast<int>(mousePos.x / 56),
+                        static_cast<int>(mousePos.y / 56)
+                    );
+                    
+                    // Get piece at this position
+                    draggedPiece = board.getPieceAt(boardPos);
+                    if (draggedPiece && draggedPiece->getType() != PieceType::NONE) {
+                        isDragging = true;
+                        originalPosition = boardPos;
+                        validMoves = board.getValidMoves(boardPos);
                     }
                 }
             }
@@ -47,21 +52,51 @@ int main() {
             if (auto mouseRelease = event->getIf<sf::Event::MouseButtonReleased>()) {
                 if (mouseRelease->button == sf::Mouse::Button::Left && isDragging) {
                     isDragging = false;
+                    
+                    sf::Vector2f mousePos = window.mapPixelToCoords(
+                        sf::Vector2i(mouseRelease->position)
+                    );
+                    sf::Vector2i targetPos(
+                        static_cast<int>(mousePos.x / 56),
+                        static_cast<int>(mousePos.y / 56)
+                    );
+                    
+                    // Try to move the piece
+                    if (!board.movePiece(originalPosition, targetPos)) {
+                        // If move invalid, reset piece position
+                        if (draggedPiece) {
+                            draggedPiece->setPosition(sf::Vector2f(
+                                originalPosition.x * 56,
+                                originalPosition.y * 56
+                            ));
+                        }
+                    }
+                    
                     draggedPiece = nullptr;
+                    validMoves.clear();
                 }
             }
         }
 
-        // Update dragged piece
+      
         if (isDragging && draggedPiece) {
             sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
-            draggedPiece->setPosition(mousePos - sf::Vector2f(28, 28));
+            draggedPiece->setPosition(mousePos - sf::Vector2f(28, 28)); // Center on cursor
         }
 
         // Drawing
         window.clear();
         window.draw(boardSprite);
         board.draw(window);
+        
+        
+        for (const auto& move : validMoves) {
+            sf::CircleShape circle(10);
+            circle.setFillColor(sf::Color(0, 255, 0, 128)); 
+            circle.setPosition(sf::Vector2f(move.x * 56 + 18, move.y * 56 + 18));
+            window.draw(circle);
+        }
+        
         window.display();
     }
 
