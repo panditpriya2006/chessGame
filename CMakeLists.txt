@@ -4,13 +4,16 @@ CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
 # Simple project declaration
 PROJECT(final-project-nmph)
 
+include_directories(include)
+
 # Modern SFML detection (Homebrew compatible)
 FIND_PACKAGE(SFML 3 COMPONENTS Graphics Window System REQUIRED)
 
-# Main executable
+# Main executable - ADD Piece.cpp here ▼
 ADD_EXECUTABLE(chess
-    main.cpp
-    Board.cpp
+    src/main.cpp
+    src/Board.cpp
+    src/Piece.cpp
 )
 
 # Link libraries (note: component names changed in SFML 3)

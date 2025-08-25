@@ -1,21 +1,22 @@
 #pragma once
-#include <SFML/Graphics.hpp>
-#include <array>
+#include "../include/Piece.hpp"
 #include <vector>
+#include <memory>
 
 class Board {
 private:
     static const int SIZE = 8;
-    static const int SQUARE_SIZE = 56;
-    std::array<std::array<int, SIZE>, SIZE> grid;
+    std::vector<std::vector<std::unique_ptr<Piece>>> pieces;
     sf::Texture piecesTexture;
-    std::vector<sf::Sprite> pieceSprites;
+    
+    
+    int getPieceTextureIndex(PieceType type) const;
 
 public:
     Board();
     void initializePieces();
-    void loadTextures();
     void draw(sf::RenderWindow& window);
-    sf::Vector2f toCoord(int x, int y) const;
-    std::vector<sf::Sprite>& getPieceSprites() { return pieceSprites; }
+    Piece* getPieceAt(sf::Vector2i position) const;
+    std::vector<sf::Vector2i> getValidMoves(sf::Vector2i position) const;
+    bool movePiece(sf::Vector2i from, sf::Vector2i to);
 };

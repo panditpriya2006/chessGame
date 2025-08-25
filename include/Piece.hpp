@@ -1,29 +1,41 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <utility>
+#include <vector>
 
-class Board;
-
-enum class Color { white, black };
-enum class Type { pawn, knight, bishop, rook, queen, king };
+enum class PieceType { KING, QUEEN, BISHOP, KNIGHT, ROOK, PAWN, NONE };
+enum class PieceColor { WHITE, BLACK, NONE };
 
 class Piece {
-protected:
-    Color pieceColor;
-    Type pieceType;
-    std::pair<int, int> position;
+private:
+    PieceType type;
+    PieceColor color;
     sf::Sprite sprite;
+    bool hasMoved;
 
 public:
-    Piece(Color color, Type type, int x, int y);
-    virtual ~Piece() = default;
-
-    Color getColor() const;
-    Type getType() const;
-    std::pair<int, int> getPosition() const;
-    void setPosition(int x, int y);
-
-    virtual bool isValidMove(int toX, int toY, const Board&) const = 0;
-    sf::Sprite& getSprite();
+    Piece(PieceType t, PieceColor c, const sf::Texture& texture);
     
+    // Getters
+    PieceType getType() const { return type; }
+    PieceColor getColor() const { return color; }
+    bool getHasMoved() const { return hasMoved; }
+    sf::Sprite& getSprite() { return sprite; }
+
+    // Movement
+    std::vector<sf::Vector2i> getValidMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
+    void setHasMoved(bool moved) { hasMoved = moved; }
+    void setPosition(sf::Vector2f pos) { sprite.setPosition(pos); }
+
+    
+    bool isOpponent(Piece* other) const;
+    bool isEmpty(Piece* piece) const;
+
+private:
+    // Individual movement rules
+    std::vector<sf::Vector2i> getPawnMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
+    std::vector<sf::Vector2i> getRookMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
+    std::vector<sf::Vector2i> getKnightMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
+    std::vector<sf::Vector2i> getBishopMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
+    std::vector<sf::Vector2i> getQueenMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
+    std::vector<sf::Vector2i> getKingMoves(const std::vector<std::vector<Piece*>>& board, sf::Vector2i position) const;
 };
