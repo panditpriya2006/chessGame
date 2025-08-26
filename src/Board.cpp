@@ -10,43 +10,29 @@ Board::Board() {
 }
 
 void Board::initializePieces() {
-    // Fix: Initialize the vector properly
     pieces.resize(SIZE);
     for (auto& row : pieces) {
         row.resize(SIZE);
     }
-        
-    // Initialize pawns
     for (int x = 0; x < SIZE; x++) {
         pieces[1][x] = std::make_unique<Piece>(PieceType::PAWN, PieceColor::BLACK, piecesTexture);
         pieces[6][x] = std::make_unique<Piece>(PieceType::PAWN, PieceColor::WHITE, piecesTexture);
     }
-        
-    // Initialize back rows - FORCED SWAP to fix King/Queen positions
     PieceType backRow[] = {
         PieceType::ROOK, PieceType::KNIGHT, PieceType::BISHOP, PieceType::QUEEN, 
         PieceType::KING, PieceType::BISHOP, PieceType::KNIGHT, PieceType::ROOK
     };
-    
-    // Explicitly create pieces row by row to ensure correct placement
     for (int x = 0; x < SIZE; x++) {
         pieces[0][x] = std::make_unique<Piece>(backRow[x], PieceColor::BLACK, piecesTexture);
         pieces[7][x] = std::make_unique<Piece>(backRow[x], PieceColor::WHITE, piecesTexture);
     }
-        
-    // Set sprite positions and texture rects
     for (int y = 0; y < SIZE; y++) {
         for (int x = 0; x < SIZE; x++) {
             if (pieces[y][x]) {
-                // Set position
                 pieces[y][x]->setPosition(sf::Vector2f(x * 56, y * 56));
-                              
-                // Set texture rect based on piece type and color
                 Piece* piece = pieces[y][x].get();
                 int typeIndex = getPieceTextureIndex(piece->getType()); // Use helper function
                 int colorIndex = (piece->getColor() == PieceColor::WHITE) ? 1 : 0;
-                              
-                // Set texture rectangle
                 piece->getSprite().setTextureRect(sf::IntRect(
                     sf::Vector2i(typeIndex * 56, colorIndex * 56),
                     sf::Vector2i(56, 56)
