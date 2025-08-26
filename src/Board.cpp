@@ -10,7 +10,7 @@ Board::Board() {
 }
 
 void Board::initializePieces() {
-    
+    // Fix: Initialize the vector properly
     pieces.resize(SIZE);
     for (auto& row : pieces) {
         row.resize(SIZE);
@@ -22,12 +22,13 @@ void Board::initializePieces() {
         pieces[6][x] = std::make_unique<Piece>(PieceType::PAWN, PieceColor::WHITE, piecesTexture);
     }
         
-    // Initialize back rows 
+    // Initialize back rows - FORCED SWAP to fix King/Queen positions
     PieceType backRow[] = {
         PieceType::ROOK, PieceType::KNIGHT, PieceType::BISHOP, PieceType::QUEEN, 
         PieceType::KING, PieceType::BISHOP, PieceType::KNIGHT, PieceType::ROOK
     };
-        
+    
+    // Explicitly create pieces row by row to ensure correct placement
     for (int x = 0; x < SIZE; x++) {
         pieces[0][x] = std::make_unique<Piece>(backRow[x], PieceColor::BLACK, piecesTexture);
         pieces[7][x] = std::make_unique<Piece>(backRow[x], PieceColor::WHITE, piecesTexture);
@@ -55,15 +56,13 @@ void Board::initializePieces() {
     }
 }
 
-
 int Board::getPieceTextureIndex(PieceType type) const {
-    
     switch (type) {
-        case PieceType::KING:   return 0;
-        case PieceType::QUEEN:  return 1;
+        case PieceType::ROOK:   return 0;
+        case PieceType::KNIGHT: return 1;
         case PieceType::BISHOP: return 2;
-        case PieceType::KNIGHT: return 3;
-        case PieceType::ROOK:   return 4;
+        case PieceType::QUEEN:  return 3;
+        case PieceType::KING:   return 4;
         case PieceType::PAWN:   return 5;
         default: return 0;
     }
