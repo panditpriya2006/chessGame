@@ -1,9 +1,9 @@
-#include "../include/Board.hpp"
+#include "../include/Game.hpp"
 #include <SFML/Graphics.hpp>
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({504, 504}), "Chess");
-    Board board;
+    Game game("Player 1", "Player 2");
     
     // Load board texture
     sf::Texture boardTexture;
@@ -39,11 +39,11 @@ int main() {
                     );
                     
                     // Get piece at this position
-                    draggedPiece = board.getPieceAt(boardPos);
-                    if (draggedPiece && draggedPiece->getType() != PieceType::NONE) {
+                    draggedPiece = game.getBoard().getPieceAt(boardPos);
+                    if (draggedPiece && game.isCurrentPlayersPiece(draggedPiece)) {
                         isDragging = true;
                         originalPosition = boardPos;
-                        validMoves = board.getValidMoves(boardPos);
+                        validMoves = game.getBoard().getValidMoves(boardPos);
                     }
                 }
             }
@@ -62,8 +62,8 @@ int main() {
                     );
                     
                     // Try to move the piece
-                    if (!board.movePiece(originalPosition, targetPos)) {
-                        // If move invalid, reset piece position
+                    if (!game.makeMove(originalPosition, targetPos)) {
+                        // if move invalid, reset piece position
                         if (draggedPiece) {
                             draggedPiece->setPosition(sf::Vector2f(
                                 originalPosition.x * 56,
@@ -87,8 +87,7 @@ int main() {
         // Drawing
         window.clear();
         window.draw(boardSprite);
-        board.draw(window);
-        
+        game.getBoard().draw(window);
         
         for (const auto& move : validMoves) {
             sf::CircleShape circle(10);

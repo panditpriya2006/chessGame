@@ -1,5 +1,6 @@
 #pragma once
 #include "../include/Piece.hpp"
+#include <SFML/Graphics.hpp>
 #include <vector>
 #include <memory>
 
@@ -19,4 +20,6 @@ public:
     Piece* getPieceAt(sf::Vector2i position) const;
     std::vector<sf::Vector2i> getValidMoves(sf::Vector2i position) const;
     bool movePiece(sf::Vector2i from, sf::Vector2i to);
+    bool isValidPosition(sf::Vector2i position) const;
+    void promotePawn(sf::Vector2i position, PieceType newType);
 };

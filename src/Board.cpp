@@ -113,3 +113,28 @@ bool Board::movePiece(sf::Vector2i from, sf::Vector2i to) {
     
     return true;
 }
+
+bool Board::isValidPosition(sf::Vector2i position) const {
+    return position.x >= 0 && position.x < SIZE && 
+           position.y >= 0 && position.y < SIZE;
+}
+
+void Board::promotePawn(sf::Vector2i position, PieceType newType) {
+    if (!isValidPosition(position)) return;
+    
+    Piece* pawn = getPieceAt(position);
+    if (!pawn || pawn->getType() != PieceType::PAWN) return;
+    
+    PieceColor color = pawn->getColor();
+    pieces[position.y][position.x] = std::make_unique<Piece>(newType, color, piecesTexture);
+    
+    // Set position and texture for the new piece
+    pieces[position.y][position.x]->setPosition(sf::Vector2f(position.x * 56, position.y * 56));
+    Piece* piece = pieces[position.y][position.x].get();
+    int typeIndex = getPieceTextureIndex(piece->getType()); // Use helper function
+    int colorIndex = (piece->getColor() == PieceColor::WHITE) ? 1 : 0;
+    piece->getSprite().setTextureRect(sf::IntRect(
+        sf::Vector2i(typeIndex * 56, colorIndex * 56),
+        sf::Vector2i(56, 56)
+    ));
+}
