@@ -57,8 +57,6 @@ void Board::initializePieces() {
 }
 
 int Board::getPieceTextureIndex(PieceType type) const {
-    // Map piece types to texture indices based on your actual sprite sheet layout
-    // Based on figures.png: Rook, Knight, Bishop, Queen, King, Pawn
     switch (type) {
         case PieceType::ROOK:   return 0;
         case PieceType::KNIGHT: return 1;
