@@ -114,8 +114,14 @@ Current issue: The Piece class might have too many methods. So we are planning t
 >  * Each team member should also submit the Peer Evaluation Form on Canvas for this final phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for the final phase, and a description of their contributions. Remember that each team member should submit the form individually.
  
  ## Screenshots
- > Screenshots of the input/output after running your application
+
+https://github.com/user-attachments/assets/47300b15-2cf7-4e8b-809e-f418f6902911
+<img width="432" height="57" alt="Screenshot 2025-08-27 at 10 39 49 AM" src="https://github.com/user-attachments/assets/b3864f28-fe61-4ca0-89b6-f424483e3804" />
+
+ication
  ## Installation/Usage
+ <img width="561" height="227" alt="Screenshot 2025-08-27 at 10 37 11 AM" src="https://github.com/user-attachments/assets/1c023e3c-0818-44c3-8452-2b5def1285d7" />
+
  > Instructions on installing and running your application
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
