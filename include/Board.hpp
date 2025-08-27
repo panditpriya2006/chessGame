@@ -15,6 +15,10 @@ private:
 
 public:
     Board();
+    Board(const Board& other); // deep copy for move simulation
+    Board& operator=(const Board& other) = delete;
+    ~Board() = default; 
+
     void initializePieces();
     void draw(sf::RenderWindow& window);
     Piece* getPieceAt(sf::Vector2i position) const;
@@ -22,4 +26,5 @@ public:
     bool movePiece(sf::Vector2i from, sf::Vector2i to);
     bool isValidPosition(sf::Vector2i position) const;
     void promotePawn(sf::Vector2i position, PieceType newType);
+    bool performCastling(sf::Vector2i kingFrom, sf::Vector2i kingTo);
 };
