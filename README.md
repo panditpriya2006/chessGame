@@ -50,6 +50,9 @@ Settings:<img width="804" height="518" alt="Screenshot 2025-08-15 at 2 11 57 P
 
  Description: There are currently 6 main classes that we plan to implement for our Chess game. This includes Game, Board, Square, Piece, Player, and Move. As well as other          classes, such as Pawn, Rook, etc., that will inherit from the Piece class. The Game class will be responsible for managing the game loop, players, board, and turn order. The       Board class creates the chessboard with a 2D array of 64 Squares to represent the board. The Square class represents a single square of the chessboard that may contain a Piece.    The Piece class is an abstract class that will act as a base class for every chess piece. The Player class will hold details about each player, including all the pieces they've    captured so far. And finally, the Move class will allow a piece to move from one position to another and also capture another piece. This is subject to changes and edits as we     move on with the project.
 
+
+ 
+ > ## Phase III
  Applied SOLID Principles:
 1. Single Responsibility Principle (SRP)
 How applied: Each class has a clear, single responsibility:
@@ -83,28 +86,6 @@ Recommended Improvements:
 Current issue: The Piece class might have too many methods. So we are planning to make seperate interfaces. Which prevents classes from being forced to implement methods they don't need.
 
  
- > ## Phase III
- > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
- 
- > BEFORE the meeting you should do the following:
- > * Update your class diagram from Phase II to include any feedback you received from your TA/grader.
- > * Considering the SOLID design principles, reflect back on your class diagram and think about how you can use the SOLID principles to improve your design. You should then update the README.md file by adding the following:
- >   * A new class diagram incorporating your changes after considering the SOLID principles.
- >   * For each update in your class diagram, you must explain in 3-4 sentences:
- >     * What SOLID principle(s) did you apply?
- >     * How did you apply it? i.e. describe the change.
- >     * How did this change help you write better code?
- > * Perform a new sprint plan like you did in Phase II.
- > * Make sure that your README file (and Project board) are up-to-date reflecting the current status of your project and the most recent class diagram. Previous versions of the README file should still be visible through your commit history.
->  * Each team member should also submit the Peer Evaluation Form on Canvas for phase III. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for phase III, and a description of their contributions. Remember that each team member should submit the form individually.
- 
-> During the meeting with your reader you will discuss: 
- > * How effective your last sprint was (each member should talk about what they did)
- > * Any tasks that did not get completed last sprint, and how you took them into consideration for this sprint
- > * Any bugs you've identified and created issues for during the sprint. Do you plan on fixing them in the next sprint or are they lower priority?
- > * What tasks you are planning for this next sprint.
-
- 
  > ## Final deliverable
  > All group members will give a demo to the reader during lab time. ou should schedule your demo on Calendly with the same reader who took your second scrum meeting. The reader will check the demo and the project GitHub repository and ask a few questions to all the team members. 
  > Before the demo, you should do the following:
@@ -114,8 +95,22 @@ Current issue: The Piece class might have too many methods. So we are planning t
 >  * Each team member should also submit the Peer Evaluation Form on Canvas for this final phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for the final phase, and a description of their contributions. Remember that each team member should submit the form individually.
  
  ## Screenshots
- > Screenshots of the input/output after running your application
+
+Video showing two player moves: 
+
+https://github.com/user-attachments/assets/47300b15-2cf7-4e8b-809e-f418f6902911
+
+Moving a pawn (highlights which moves you can do): 
+<img width="454" height="478" alt="Screenshot 2025-08-27 at 10 40 45 AM" src="https://github.com/user-attachments/assets/8b4c8eeb-600d-4fc2-942e-793202b781e6" />
+
+Output message everytime a player goes: 
+<img width="432" height="57" alt="Screenshot 2025-08-27 at 10 39 49 AM" src="https://github.com/user-attachments/assets/b3864f28-fe61-4ca0-89b6-f424483e3804" />
+
+
+ication
  ## Installation/Usage
+ <img width="561" height="227" alt="Screenshot 2025-08-27 at 10 37 11 AM" src="https://github.com/user-attachments/assets/1c023e3c-0818-44c3-8452-2b5def1285d7" />
+
  > Instructions on installing and running your application
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
