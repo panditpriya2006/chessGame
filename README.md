@@ -115,7 +115,10 @@ Current issue: The Piece class might have too many methods. So we are planning t
  
  ## Screenshots
 
+Video showing two player moves: 
+
 https://github.com/user-attachments/assets/47300b15-2cf7-4e8b-809e-f418f6902911
+
 Moving a pawn (highlights which moves you can do): 
 <img width="454" height="478" alt="Screenshot 2025-08-27 at 10 40 45 AM" src="https://github.com/user-attachments/assets/8b4c8eeb-600d-4fc2-942e-793202b781e6" />
 
