@@ -114,4 +114,6 @@ ication
  > Instructions on installing and running your application
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
+Check for memory leaks: 
  
+<img width="741" height="186" alt="Screenshot 2025-08-27 at 11 08 13 AM" src="https://github.com/user-attachments/assets/60f4b6cf-7028-4f5c-bfc1-f5a04c3d562f" />
