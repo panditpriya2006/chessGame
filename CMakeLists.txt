@@ -14,6 +14,8 @@ ADD_EXECUTABLE(chess
     src/main.cpp
     src/Board.cpp
     src/Piece.cpp
+    src/Game.cpp
+    src/Player.cpp
 )
 
 # Link libraries (note: component names changed in SFML 3)
