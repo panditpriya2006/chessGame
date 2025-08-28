@@ -119,3 +119,7 @@ ication
 Check for memory leaks: 
  
 <img width="741" height="186" alt="Screenshot 2025-08-27 at 11 08 13 AM" src="https://github.com/user-attachments/assets/60f4b6cf-7028-4f5c-bfc1-f5a04c3d562f" />
+
+Unit tests:
+<img width="751" height="418" alt="Screenshot 2025-08-28 at 11 32 52 AM" src="https://github.com/user-attachments/assets/bdb6497e-4e85-40a0-9b4a-665104c99227" />
+
