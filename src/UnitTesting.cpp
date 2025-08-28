@@ -10,6 +10,7 @@
 
 TEST(PlayerTest, constructAndGet){
     Player p("Bob", PieceColor::WHITE);
+
     EXPECT_EQ(p.getName(), "Bob");
     EXPECT_EQ(p.getColor(), PieceColor::WHITE);
     EXPECT_TRUE(p.getCapturedPieces().empty());
@@ -17,14 +18,32 @@ TEST(PlayerTest, constructAndGet){
 
 TEST(PlayerTest, capturedPiece){
     Player p("Lily", PieceColor::BLACK);
+
     p.addCapturedPiece(PieceType::PAWN);
     p.addCapturedPiece(PieceType::QUEEN);
 
     std::vector<PieceType>& capturedP = p.getCapturedPieces();
+
     ASSERT_EQ(captured.size(), 2);
-    EXPECT_EQ(captured[0], PiecesType::PAWN);
-    EXPECT_EQ(captured[1], PiecesType::QUEEN);
+    EXPECT_EQ(captured[0], PieceType::PAWN);
+    EXPECT_EQ(captured[1], PieceType::QUEEN);
 }
+
+TEST(PlayerTest, CapturedPiecesPersist) {
+    Player p("Eve", PieceColor::WHITE);
+
+    EXPECT_TRUE(p.getCapturedPieces().empty());
+
+    p.addCapturedPiece(PieceType::ROOK);
+    EXPECT_EQ(p.getCapturedPieces().size(), 1);
+
+    p.addCapturedPiece(PieceType::BISHOP);
+    EXPECT_EQ(p.getCapturedPieces().size(), 2);
+
+    EXPECT_EQ(p.getCapturedPieces()[0], PieceType::ROOK);
+    EXPECT_EQ(p.getCapturedPieces()[1], PieceType::BISHOP);
+}
+
 
 // testing pieces //
 
@@ -260,3 +279,94 @@ TEST_F(ChessTest, QueenMoves) {
     EXPECT_TRUE(containsMove(moves, {0, 0}));
     EXPECT_TRUE(containsMove(moves, {7, 7}));
 }
+
+// special cases for pieces // 
+
+
+TEST_F(ChessTest, RookBlockedByFriendly) {
+    Piece rook(PieceType::ROOK, PieceColor::WHITE, texture);
+    Piece blocker(PieceType::PAWN, PieceColor::WHITE, texture);
+
+    std::vector<std::vector<Piece*>> board = createEmptyBoardPtrs();
+    board[3][3] = &rook;
+    board[3][5] = &blocker;  // friendly pawn blocks
+
+    std::vector<sf::Vector2i> moves = rook.getValidMoves(board, {3, 3});
+
+    EXPECT_TRUE(containsMove(moves, {3, 4}));   // can move until just before blocker
+    EXPECT_FALSE(containsMove(moves, {3, 5}));  // cannot move onto blocker
+    EXPECT_FALSE(containsMove(moves, {3, 6}));  // cannot move past blocker
+}
+
+TEST_F(ChessTest, QueenCaptureStopsFurtherMoves) {
+    Piece queen(PieceType::QUEEN, PieceColor::WHITE, texture);
+    Piece enemy(PieceType::PAWN, PieceColor::BLACK, texture);
+
+    std::vector<std::vector<Piece*>> board = createEmptyBoardPtrs();
+    board[3][3] = &queen;
+    board[3][6] = &enemy; // enemy directly ahead in same column
+
+    std::vector<sf::Vector2i> moves = queen.getValidMoves(board, {3, 3});
+
+    EXPECT_TRUE(containsMove(moves, {3, 6}));  // can capture
+    EXPECT_FALSE(containsMove(moves, {3, 7})); // cannot move past
+}
+
+TEST_F(ChessTest, BishopEdgeConstraints) {
+    Piece bishop(PieceType::BISHOP, PieceColor::WHITE, texture);
+
+    std::vector<std::vector<Piece*>> board = createEmptyBoardPtrs();
+    board[0][0] = &bishop;  // corner
+
+    std::vector<sf::Vector2i> moves = bishop.getValidMoves(board, {0, 0});
+
+    EXPECT_EQ(moves.size(), 7);
+    EXPECT_TRUE(containsMove(moves, {1, 1}));
+    EXPECT_TRUE(containsMove(moves, {7, 7}));
+}
+
+TEST_F(ChessTest, PawnPromotion) {
+    Piece pawn(PieceType::PAWN, PieceColor::WHITE, texture);
+
+    std::vector<std::vector<Piece*>> board = createEmptyBoardPtrs();
+    board[1][0] = &pawn; // one step from promotion
+
+    std::vector<sf::Vector2i> moves = pawn.getValidMoves(board, {0, 1});
+
+    EXPECT_TRUE(containsMove(moves, {0, 0}));  // final rank
+}
+
+TEST_F(ChessTest, EnPassantCapture) {
+    Piece whitePawn(PieceType::PAWN, PieceColor::WHITE, texture);
+    Piece blackPawn(PieceType::PAWN, PieceColor::BLACK, texture);
+
+    std::vector<std::vector<Piece*>> board = createEmptyBoardPtrs();
+    board[3][4] = &whitePawn; // white pawn on 4th rank
+    board[3][5] = &blackPawn; // black pawn just moved two squares and is adjacent
+
+    // simulate black's double move last turn
+    blackPawn.setHasMoved(true);
+
+    std::vector<sf::Vector2i> moves = whitePawn.getValidMoves(board, {4, 3});
+
+    EXPECT_TRUE(containsMove(moves, {5, 2})); //white pawn capture en passant target
+}
+
+TEST_F(ChessTest, KingCannotMoveIntoCheck) {
+    Piece king(PieceType::KING, PieceColor::WHITE, texture);
+    Piece enemyRook(PieceType::ROOK, PieceColor::BLACK, texture);
+
+    std::vector<std::vector<Piece*>> board = createEmptyBoardPtrs();
+    board[3][3] = &king;
+    board[3][5] = &enemyRook;
+
+    std::vector<sf::Vector2i> moves = king.getValidMoves(board, {3, 3});
+
+    // King should NOT be able to step into check
+    EXPECT_FALSE(containsMove(moves, {3, 4})); // because this square is controlled by rook
+}
+
+// testing board //
+
+
+// testing game //
