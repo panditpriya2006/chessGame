@@ -113,14 +113,15 @@ ication
  ## Installation/Usage
  <img width="561" height="227" alt="Screenshot 2025-08-27 at 10 37 11 AM" src="https://github.com/user-attachments/assets/1c023e3c-0818-44c3-8452-2b5def1285d7" />
 
- > Instructions on installing and running the application
-> 1. clone the code from this repo
-> 2. make sure to have SFML version 3 or above installed (we used brew to install it)
-> 3. In the terminal do make-> cmake .-> ./chess to start the game
-> 4. the white player will always go first and you can see whos turn it is in the top left corner
+Instructions on installing and running the application
+ 1. clone the code from this repo
+ 2. make sure to have SFML version 3 or above installed (we used brew to install it)
+ 3. In the terminal do make-> cmake .-> ./chess to start the game
+4. the white player will always go first and you can see whos turn it is in the top left corner
  ## Testing
- > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
-Check for memory leaks: 
+We did numerous unit tests for each feature and also did memory leak tests.
+
+Memory leak:
  
 <img width="741" height="186" alt="Screenshot 2025-08-27 at 11 08 13 AM" src="https://github.com/user-attachments/assets/60f4b6cf-7028-4f5c-bfc1-f5a04c3d562f" />
 
