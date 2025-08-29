@@ -55,35 +55,35 @@ Settings:<img width="804" height="518" alt="Screenshot 2025-08-15 at 2 11 57 P
  > ## Phase III
  Applied SOLID Principles:
 1. Single Responsibility Principle (SRP)
-How applied: Each class has a clear, single responsibility:
+How We Applied It: Each class has a clear, single responsibility:
 
-Game handles game flow and rules
+Game class handles game flow and rules
 
-Board manages the chess board state
+Board class manages the chess board state
 
-Square represents individual board positions
+Square class represents individual board positions
 
-Piece and its subclasses handle piece-specific behavior
+Piece class and its subclasses handle piece-specific behavior
 
-Move encapsulates move data
+Move class encapsulates move data
 
-Player manages player information and captured pieces
+Player class manages player information and captured pieces
 
-Benefit: This separation makes the code more maintainable, testable, and understandable. Changes to game rules won't affect piece movement logic, and vice versa.
+Benefit: This separation makes the code more maintainable, testable, and understandable. Changes to game rules won't affect piece movement logic, and vice versa. 
 
 2. Open/Closed Principle (OCP)
-How applied: The Piece class uses a pure virtual function validMoves() that forces subclasses (Pawn, Knight, etc.) to implement their own movement logic without modifying the base class.
+How We Applied It: The Piece class uses a pure virtual function validMoves() that forces subclasses (Pawn, Knight, etc.) to implement their own movement logic without modifying the base class.
 
-Benefit: You can add new piece types (like a custom chess variant piece) by extending the Piece class without changing existing code, making the system extensible.
+Benefit: You can add new piece types (like a custom chess variant piece) by extending the Piece class without changing existing code, making the system extensible. Testing is also easier, as new piece logic is isolated to only one class. 
 
 3. Liskov Substitution Principle (LSP)
-How applied: All piece subclasses inherit from Piece and implement the same interface (validMoves(), move(), etc.), ensuring they can be used interchangeably.
+How We Applied It: All piece subclasses inherit from Piece and implement the same interface (validMoves(), move(), etc.), ensuring they can be used interchangeably.
 
-Benefit: The Board and Game classes can work with any Piece subclass without knowing the specific type, enabling polymorphic behavior.
+Benefit: The Board and Game classes can work with any Piece subclass without knowing the specific type, enabling polymorphic behavior. Anywhere Piece is expected, the subclass can be used. 
 
 Recommended Improvements:
 4. Interface Segregation Principle (ISP)
-Current issue: The Piece class might have too many methods. So we are planning to make seperate interfaces. Which prevents classes from being forced to implement methods they don't need.
+Current issue: The Piece class might have too many methods. So we are planning to make seperate interfaces. This prevents classes from being forced to implement methods they don't need. 
 
  
  > ## Final deliverable
