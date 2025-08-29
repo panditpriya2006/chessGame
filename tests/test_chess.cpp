@@ -297,6 +297,124 @@ TEST_F(ChessTest, GameIsCurrentPlayersPiece) {
 }
 // Board test
 
-//Game tests
+TEST(ChessTest, InitialPlacement) {
+    Board board;
+
+    // pawn check
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(7, 6))->getType(), PieceType::PAWN); //  white pawn
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(0, 1))->getType(), PieceType::PAWN); // black pawn
+
+   // rook knight queen
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(0, 0))->getType(), PieceType::ROOK);  // black rook
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(4, 0))->getType(), PieceType::KING);  // black king 
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(3, 7))->getType(), PieceType::QUEEN); // white queen 
+
+    // random middle
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(4, 4)), nullptr); // e4 should be empty at start
+}
+
+TEST(ChessTest, InvalidCastling) {
+    Board board;
+
+    // no path
+    EXPECT_FALSE(board.performCastling(sf::Vector2i(4, 7), sf::Vector2i(6, 7)));
+
+    // should fail
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(4, 7))->getType(), PieceType::KING);
+}
+
+TEST(ChessTest, InvalidPawnMove) {
+    Board board;
+    //  sideways pawn move
+    EXPECT_FALSE(board.movePiece(sf::Vector2i(0, 6), sf::Vector2i(1, 6)));
+
+    // pawn should not move
+    EXPECT_NE(board.getPieceAt(sf::Vector2i(0, 6)), nullptr);
+    EXPECT_EQ(board.getPieceAt(sf::Vector2i(1, 6)), nullptr);
+}
+
+TEST(ChessTest, PromotePawnToQueen) {
+    Board board;
+
+    // move a white pawn to last
+    board.movePiece(sf::Vector2i(0, 6), sf::Vector2i(0, 1)); 
+    board.movePiece(sf::Vector2i(0, 1), sf::Vector2i(0, 0)); 
+
+    // promote it
+    board.promotePawn(sf::Vector2i(0, 0), PieceType::QUEEN);
+    Piece* piece = board.getPieceAt(sf::Vector2i(0, 0));
+    ASSERT_NE(piece, nullptr);
+    EXPECT_EQ(piece->getType(), PieceType::QUEEN);
+    EXPECT_EQ(piece->getColor(), PieceColor::WHITE);
+}
 
 
+//Game Rule tests
+
+TEST(ChessTest, WhiteFirst) {
+    Game game("White", "Black");
+    EXPECT_EQ(game.getCurrentPlayer().getColor(), PieceColor::WHITE);
+}
+
+TEST(ChessTest, AlternatingTurns) {
+    Game game("White", "Black");
+
+    //  white move
+    game.makeMove(sf::Vector2i(4, 1), sf::Vector2i(4, 3)); 
+    EXPECT_EQ(game.getCurrentPlayer().getColor(), PieceColor::BLACK);
+
+    // black move
+    game.makeMove(sf::Vector2i(4, 6), sf::Vector2i(4, 4)); 
+    EXPECT_EQ(game.getCurrentPlayer().getColor(), PieceColor::WHITE);
+}
+
+TEST_F(ChessTest, GamePawnCapture) {
+    Game game2;
+
+    // if white moves forward
+    game2.makeMove({0, 6}, {0, 4});
+    // black pawn moves
+    game2.makeMove({1, 1}, {1, 3});
+    // white pawn gets black pawn
+    EXPECT_TRUE(game2.makeMove({0, 4}, {1, 3}));
+
+    Piece* piece = game2.getBoard().getPieceAt({1, 3});
+    ASSERT_NE(piece, nullptr);
+    EXPECT_EQ(piece->getColor(), Piece::WHITE); // see if pawn capture works
+}
+
+TEST_F(ChessTest, KnightCapture) {
+    Game game3;
+
+    // move white knight
+    game3.makeMove({1, 7}, {2, 5});  
+    game3.makeMove({0, 1}, {0, 2});  
+
+    // move pawn
+    game3.makeMove({2, 6}, {2, 4});  
+    game3.makeMove({3, 1}, {3, 3});  // c3
+
+    //  knight captures
+    EXPECT_TRUE(game3.makeMove({2, 5}, {3, 3}));
+
+    Piece* piece = game3.getBoard().getPieceAt({3, 3});
+    ASSERT_NE(piece, nullptr);
+    EXPECT_EQ(piece->getType(), Piece::KNIGHT);
+    EXPECT_EQ(piece->getColor(), Piece::WHITE);  // see if white knight properly there
+}
+
+TEST_F(ChessTest, QueenCapture) {
+    Game game4;
+
+    //  make space
+    game4.makeMove({3, 6}, {3, 4}); // pawn at d2 -> d4
+    game4.makeMove({0, 1}, {0, 2}); 
+
+    //  move white queen
+    game4.makeMove({3, 7}, {7, 3}); // queen captures black pawn (h5)
+
+    Piece* piece = game4.getBoard().getPieceAt({7, 3});
+    ASSERT_NE(piece, nullptr);
+    EXPECT_EQ(piece->getType(), Piece::QUEEN);
+    EXPECT_EQ(piece->getColor(), Piece::WHITE);  // see if piece is correct
+}
