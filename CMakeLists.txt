@@ -1,6 +1,6 @@
 
 # Updated minimum version to suppress warnings
-CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
+CMAKE_MINIMUM_REQUIRED(VERSION 2.5)
 
 # Simple project declaration
 PROJECT(final-project-nmph)
@@ -11,7 +11,7 @@ include_directories(include)
 enable_testing()
 
 # Modern SFML detection (Homebrew compatible)
-FIND_PACKAGE(SFML 3 COMPONENTS Graphics Window System REQUIRED)
+FIND_PACKAGE(SFML 2.5 COMPONENTS Graphics Window System REQUIRED)
 
 # Add Google Test subdirectory
 add_subdirectory(googletest)
