@@ -2,9 +2,9 @@
 [![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=20049322)
 # Chess Game
  
- > Authors: \<[Navya Seth](https://github.com/navya2005)\>
+ > Authors: \<[Priya Pandit](https://github.com/panditpriya2006)\>
+>  \<[Navya Seth](https://github.com/navya2005)\>
 >  <[Melanie Rom](https://github.com/mrom002)\>
-> \<[Priya Pandit](https://github.com/panditpriya2006)\>
 > \<[Herbert Reyes Martinez](https://github.com/herb1m)\>
 
 
